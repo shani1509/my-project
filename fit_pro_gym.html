@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPro - Your Complete Gym & Nutrition Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            background: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .tab-btn.active {
+            background: #764ba2;
+            color: white;
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .muscle-group {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .muscle-group h3 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .exercise-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .exercise-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .exercise-item h4 {
+            color: #764ba2;
+            margin-bottom: 8px;
+        }
+
+        .calculator-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            border-radius: 15px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .result h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .nutrient-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .nutrient-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+
+        .source-section {
+            margin-top: 15px;
+        }
+
+        .source-section h4 {
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+
+        .source-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .source-tag {
+            background: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💪 FitPro Gym Guide</h1>
+            <p>Your Complete Resource for Fitness & Nutrition</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('exercises')">Exercises</button>
+            <button class="tab-btn" onclick="showTab('calculator')">Calorie Calculator</button>
+            <button class="tab-btn" onclick="showTab('nutrition')">Nutrition Guide</button>
+        </div>
+
+        <!-- Exercises Section -->
+        <div id="exercises" class="content-section active">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #667eea;">Exercise Guide by Muscle Group</h2>
+            
+            <div class="muscle-group">
+                <h3>🦾 Chest</h3>
+                <div class="exercise-list">
+                    <div class="exercise-item">
+                        <h4>Barbell Bench Press</h4>
+                        <p>4 sets × 8-12 reps<br>Rest: 2-3 minutes</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Incline Dumbbell Press</h4>
+                        <p>3 sets × 10-12 reps<br>Rest: 90 seconds</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Cable Flyes</h4>
+                        <p>3 sets × 12-15 reps<br>Rest: 60 seconds</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Push-ups</h4>
+                        <p>3 sets × 15-20 reps<br>Rest: 60 seconds</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="muscle-group">
+                <h3>💪 Back</h3>
+                <div class="exercise-list">
+                    <div class="exercise-item">
+                        <h4>Deadlifts</h4>
+                        <p>4 sets × 6-8 reps<br>Rest: 3 minutes</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Pull-ups</h4>
+                        <p>4 sets × 8-12 reps<br>Rest: 2 minutes</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Barbell Rows</h4>
+                        <p>3 sets × 8-10 reps<br>Rest: 90 seconds</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Lat Pulldowns</h4>
+                        <p>3 sets × 10-12 reps<br>Rest: 90 seconds</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="muscle-group">
+                <h3>🏋️ Shoulders</h3>
+                <div class="exercise-list">
+                    <div class="exercise-item">
+                        <h4>Overhead Press</h4>
+                        <p>4 sets × 8-10 reps<br>Rest: 2 minutes</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Lateral Raises</h4>
+                        <p>3 sets × 12-15 reps<br>Rest: 60 seconds</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Front Raises</h4>
+                        <p>3 sets × 12-15 reps<br>Rest: 60 seconds</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Face Pulls</h4>
+                        <p>3 sets × 15-20 reps<br>Rest: 60 seconds</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="muscle-group">
+                <h3>💪 Arms</h3>
+                <div class="exercise-list">
+                    <div class="exercise-item">
+                        <h4>Barbell Curls</h4>
+                        <p>3 sets × 10-12 reps<br>Rest: 90 seconds</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Tricep Dips</h4>
+                        <p>3 sets × 10-12 reps<br>Rest: 90 seconds</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Hammer Curls</h4>
+                        <p>3 sets × 12-15 reps<br>Rest: 60 seconds</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Tricep Pushdowns</h4>
+                        <p>3 sets × 12-15 reps<br>Rest: 60 seconds</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="muscle-group">
+                <h3>🦵 Legs</h3>
+                <div class="exercise-list">
+                    <div class="exercise-item">
+                        <h4>Barbell Squats</h4>
+                        <p>4 sets × 8-12 reps<br>Rest: 3 minutes</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Romanian Deadlifts</h4>
+                        <p>3 sets × 10-12 reps<br>Rest: 2 minutes</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Leg Press</h4>
+                        <p>3 sets × 12-15 reps<br>Rest: 90 seconds</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Calf Raises</h4>
+                        <p>4 sets × 15-20 reps<br>Rest: 60 seconds</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="muscle-group">
+                <h3>🧘 Core</h3>
+                <div class="exercise-list">
+                    <div class="exercise-item">
+                        <h4>Planks</h4>
+                        <p>3 sets × 60 seconds<br>Rest: 60 seconds</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Russian Twists</h4>
+                        <p>3 sets × 20 reps<br>Rest: 60 seconds</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Hanging Leg Raises</h4>
+                        <p>3 sets × 12-15 reps<br>Rest: 90 seconds</p>
+                    </div>
+                    <div class="exercise-item">
+                        <h4>Cable Crunches</h4>
+                        <p>3 sets × 15-20 reps<br>Rest: 60 seconds</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Section -->
+        <div id="calculator" class="content-section">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #667eea;">Maintenance Calorie Calculator</h2>
+            
+            <div class="calculator-form">
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Age (years)</label>
+                    <input type="number" id="age" placeholder="e.g., 25" min="15" max="100">
+                </div>
+
+                <div class="form-group">
+                    <label>Weight (kg)</label>
+                    <input type="number" id="weight" placeholder="e.g., 70" min="30" max="300">
+                </div>
+
+                <div class="form-group">
+                    <label>Height (cm)</label>
+                    <input type="number" id="height" placeholder="e.g., 175" min="100" max="250">
+                </div>
+
+                <div class="form-group">
+                    <label>Activity Level</label>
+                    <select id="activity">
+                        <option value="1.2">Sedentary (little or no exercise)</option>
+                        <option value="1.375">Lightly active (1-3 days/week)</option>
+                        <option value="1.55">Moderately active (3-5 days/week)</option>
+                        <option value="1.725">Very active (6-7 days/week)</option>
+                        <option value="1.9">Extra active (athlete, 2x/day)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Goal</label>
+                    <select id="goal">
+                        <option value="maintain">Maintain Weight</option>
+                        <option value="cut">Lose Weight (Cut)</option>
+                        <option value="bulk">Gain Muscle (Bulk)</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="calculateCalories()">Calculate</button>
+
+                <div id="calorie-result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Nutrition Section -->
+        <div id="nutrition" class="content-section">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #667eea;">Essential Nutrients Guide</h2>
+            
+            <div class="nutrient-card">
+                <h3>🥩 Protein</h3>
+                <p><strong>Daily Intake:</strong> 1.6-2.2g per kg of body weight for muscle building</p>
+                <p><strong>Benefits:</strong> Muscle growth and repair, enzyme production, immune function</p>
+                
+                <div class="source-section">
+                    <h4>Natural Sources:</h4>
+                    <div class="source-list">
+                        <span class="source-tag">Chicken Breast</span>
+                        <span class="source-tag">Fish (Salmon, Tuna)</span>
+                        <span class="source-tag">Eggs</span>
+                        <span class="source-tag">Greek Yogurt</span>
+                        <span class="source-tag">Lentils</span>
+                        <span class="source-tag">Lean Beef</span>
+                        <span class="source-tag">Tofu</span>
+                        <span class="source-tag">Cottage Cheese</span>
+                    </div>
+                </div>
+                
+                <div class="source-section">
+                    <h4>Supplements:</h4>
+                    <div class="source-list">
+                        <span class="source-tag">Whey Protein</span>
+                        <span class="source-tag">Casein Protein</span>
+                        <span class="source-tag">Plant Protein (Pea, Rice)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nutrient-card">
+                <h3>🍞 Carbohydrates</h3>
+                <p><strong>Daily Intake:</strong> 3-5g per kg for moderate activity, 5-8g per kg for high activity</p>
+                <p><strong>Benefits:</strong> Primary energy source, brain fuel, workout performance</p>
+                
+                <div class="source-section">
+                    <h4>Natural Sources:</h4>
+                    <div class="source-list">
+                        <span class="source-tag">Brown Rice</span>
+                        <span class="source-tag">Oats</span>
+                        <span class="source-tag">Sweet Potatoes</span>
+                        <span class="source-tag">Quinoa</span>
+                        <span class="source-tag">Whole Wheat Bread</span>
+                        <span class="source-tag">Fruits (Bananas, Berries)</span>
+                        <span class="source-tag">Pasta</span>
+                    </div>
+                </div>
+                
+                <div class="source-section">
+                    <h4>Supplements:</h4>
+                    <div class="source-list">
+                        <span class="source-tag">Carb Powders</span>
+                        <span class="source-tag">Energy Gels</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nutrient-card">
+                <h3>🥑 Healthy Fats</h3>
+                <p><strong>Daily Intake:</strong> 0.8-1g per kg of body weight</p>
+                <p><strong>Benefits:</strong> Hormone production, vitamin absorption, brain health</p>
+                
+                <div class="source-section">
+                    <h4>Natural Sources:</h4>
+                    <div class="source-list">
+                        <span class="source-tag">Avocados</span>
+                        <span class="source-tag">Nuts (Almonds, Walnuts)</span>
+                        <span class="source-tag">Olive Oil</span>
+                        <span class="source-tag">Fatty Fish</span>
+                        <span class="source-tag">Seeds (Chia, Flax)</span>
+                        <span class="source-tag">Peanut Butter</span>
+                    </div>
+                </div>
+                
+                <div class="source-section">
+                    <h4>Supplements:</h4>
+                    <div class="source-list">
+                        <span class="source-tag">Omega-3 Fish Oil</span>
+                        <span class="source-tag">CLA</span>
+                        <span class="source-tag">MCT Oil</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nutrient-card">
+                <h3>💊 Vitamins & Minerals</h3>
+                <p><strong>Benefits:</strong> Immune support, bone health, energy production</p>
+                
+                <div class="source-section">
+                    <h4>Natural Sources:</h4>
+                    <div class="source-list">
+                        <span class="source-tag">Leafy Greens (Spinach, Kale)</span>
+                        <span class="source-tag">Citrus Fruits</span>
+                        <span class="source-tag">Dairy Products</span>
+                        <span class="source-tag">Red Meat</span>
+                        <span class="source-tag">Carrots</span>
+                        <span class="source-tag">Tomatoes</span>
+                    </div>
+                </div>
+                
+                <div class="source-section">
+                    <h4>Supplements:</h4>
+                    <div class="source-list">
+                        <span class="source-tag">Multivitamin</span>
+                        <span class="source-tag">Vitamin D3</span>
+                        <span class="source-tag">Vitamin B Complex</span>
+                        <span class="source-tag">Magnesium</span>
+                        <span class="source-tag">Zinc</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nutrient-card">
+                <h3>⚡ Pre/Post Workout Supplements</h3>
+                
+                <div class="source-section">
+                    <h4>Popular Options:</h4>
+                    <div class="source-list">
+                        <span class="source-tag">Creatine Monohydrate</span>
+                        <span class="source-tag">Beta-Alanine</span>
+                        <span class="source-tag">BCAAs</span>
+                        <span class="source-tag">Caffeine</span>
+                        <span class="source-tag">L-Citrulline</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function calculateCalories() {
+            const gender = document.getElementById('gender').value;
+            const age = parseFloat(document.getElementById('age').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const activity = parseFloat(document.getElementById('activity').value);
+            const goal = document.getElementById('goal').value;
+
+            if (!age || !weight || !height) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            let bmr;
+            if (gender === 'male') {
+                bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else {
+                bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+            }
+
+            let tdee = bmr * activity;
+            let targetCalories = tdee;
+            let goalText = '';
+
+            if (goal === 'cut') {
+                targetCalories = tdee - 500;
+                goalText = 'Weight Loss (500 cal deficit)';
+            } else if (goal === 'bulk') {
+                targetCalories = tdee + 300;
+                goalText = 'Muscle Gain (300 cal surplus)';
+            } else {
+                goalText = 'Maintenance';
+            }
+
+            const protein = weight * 2;
+            const fat = weight * 0.9;
+            const proteinCals = protein * 4;
+            const fatCals = fat * 9;
+            const carbCals = targetCalories - proteinCals - fatCals;
+            const carbs = carbCals / 4;
+
+            const resultDiv = document.getElementById('calorie-result');
+            resultDiv.innerHTML = `
+                <h3>Your Results</h3>
+                <p><strong>Basal Metabolic Rate (BMR):</strong> ${bmr.toFixed(0)} calories/day</p>
+                <p><strong>Maintenance Calories (TDEE):</strong> ${tdee.toFixed(0)} calories/day</p>
+                <p><strong>Goal:</strong> ${goalText}</p>
+                <p><strong>Target Calories:</strong> ${targetCalories.toFixed(0)} calories/day</p>
+                <hr style="margin: 20px 0; border: none; border-top: 2px solid #fff;">
+                <h3>Recommended Macros</h3>
+                <p><strong>Protein:</strong> ${protein.toFixed(0)}g (${proteinCals.toFixed(0)} calories)</p>
+                <p><strong>Carbs:</strong> ${carbs.toFixed(0)}g (${carbCals.toFixed(0)} calories)</p>
+                <p><strong>Fats:</strong> ${fat.toFixed(0)}g (${fatCals.toFixed(0)} calories)</p>
+                <hr style="margin: 20px 0; border: none; border-top: 2px solid #fff;">
+                <p style="font-size: 0.9em; margin-top: 15px;">💡 These are estimates. Adjust based on your progress and how you feel!</p>
+            `;
+            resultDiv.classList.add('show');
+        }
+    </script>
+</body>
+</html>
